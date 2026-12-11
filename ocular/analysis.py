@@ -15,7 +15,7 @@ import json
 logger = logging.getLogger(__name__)
 
 class EyeAnalyzer:
-    def __init__(self, hf_token: str = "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"):
+    def __init__(self, hf_token: Optional[str] = None):
         self.device = "cpu"  # Use CPU for Django deployment
         
         try:
@@ -34,8 +34,8 @@ class EyeAnalyzer:
             'pallor': {'mild': 20, 'moderate': 40, 'severe': 60}
         }
         
-        self.hf_token = hf_token
-        self.ai_enabled = hf_token is not None
+        self.hf_token = hf_token or os.environ.get("HF_TOKEN")
+        self.ai_enabled = self.hf_token is not None
 
     def analyze_eyes(self, django_image_field) -> Dict:
         """Main method to analyze Django image field"""
